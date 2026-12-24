@@ -299,26 +299,6 @@ class OpenNeptune4DisplayCommunicator(OpenNeptuneDisplayCommunicator):
 
     async def initialize_display(self):
         await self.write("sendxy=1")
-        model_image_key = None
-        if self.model == MODEL_N4_REGULAR:
-            model_image_key = "213"
-        elif self.model == MODEL_N4_PRO:
-            model_image_key = "214"
-            await self.write(
-                f"{self.mapper.map_page(PAGE_MAIN)}.disp_q5.val=1"
-            )  # N4Pro Outer Bed Symbol (Bottom Rig>
-        elif self.model == MODEL_N4_PLUS:
-            model_image_key = "313"
-        elif self.model == MODEL_N4_MAX:
-            model_image_key = "314"
-
-        if self.display_name_override is None:
-            await self.write(
-                f"{self.mapper.map_page(PAGE_MAIN)}.q4.picc={model_image_key}"
-            )
-        else:
-            await self.write(f"{self.mapper.map_page(PAGE_MAIN)}.q4.picc=137")
-
         await self.write(
             f'{self.mapper.map_page(PAGE_SETTINGS_ABOUT)}.machine.txt="{self.get_device_name()}"'
         )
