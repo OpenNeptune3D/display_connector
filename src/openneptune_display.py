@@ -366,7 +366,6 @@ class OpenNeptuneDisplayCommunicator(ElegooDisplayCommunicator):
             if self.display_name_line_color:
                 await self.write("fill 13,47,24,4," + str(self.display_name_line_color))
 
-            await self.write(f"xpic {200 if has_wifi else 230},16,30,30,220,200,51")
         elif current_page == PAGE_SETTINGS_ABOUT:
             await self.write(
                 self.mapper.map_page(PAGE_SETTINGS_ABOUT)
