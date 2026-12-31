@@ -320,8 +320,9 @@ class ActionsMixin:
             self.send_gcode("ABORT")
             self._loop.create_task(self._go_back())
         elif action == "save_zprobe":
-            self.send_gcode("ACCEPT")
-            self.send_gcode("SAVE_CONFIG")
+            # SAVE_CONFIG must not run until ACCEPT has finished storing the
+            # probed Z offset, otherwise the previous offset can be saved.
+            self._loop.create_task(self.send_gcodes_async(["ACCEPT", "SAVE_CONFIG"]))
             self._loop.create_task(self._go_back())
         elif action == "save_config":
             self.send_gcode("SAVE_CONFIG")
